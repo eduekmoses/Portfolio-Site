@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eduek Moses — Copywriter & Content Strategist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Josefin+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --orange: #F4622A;
+    --orange-light: #FF8A5B;
+    --orange-pale: #FEF0E9;
+    --cobalt: #0047CC;
+    --cobalt-bright: #1A5CFF;
+    --cobalt-light: #D6E4FF;
+    --cobalt-dark: #002A80;
+    --white: #FFFBF8;
+    --ink: #0A0A0A;
+    --ink-soft: #111111;
+    --gray: #F2F2F0;
+    --muted: #888;
+    --display: 'DM Serif Display', Georgia, serif;
+    --sans: 'Josefin Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { background: var(--white); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.7; overflow-x: hidden; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.1rem 5vw;
+    background: var(--white);
+    border-bottom: 1.5px solid var(--ink);
+  }
+  .nav-logo {
+    display: flex; flex-direction: column; line-height: 1; text-decoration: none;
+  }
+  .nav-logo-top {
+    font-family: var(--sans); font-size: 0.68rem; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink);
+  }
+  .nav-logo-bottom {
+    font-family: var(--display); font-style: italic; font-size: 1.1rem; color: var(--orange);
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+  .nav-links a {
+    font-family: var(--sans); font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink);
+    text-decoration: none; transition: color 0.15s;
+  }
+  .nav-links a:hover { color: var(--orange); }
+  .nav-cta {
+    padding: 0.55rem 1.5rem !important;
+    background: var(--cobalt) !important;
+    color: var(--white) !important;
+    border: none;
+  }
+  .nav-cta:hover { background: var(--cobalt-bright) !important; color: var(--white) !important; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    background: var(--orange);
+    display: flex; flex-direction: column;
+    justify-content: flex-end;
+    padding: 100px 5vw 5vw;
+    position: relative; overflow: hidden;
+  }
+  .hero-ticker {
+    position: absolute; top: 80px; left: 0; right: 0;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    padding: 0.9rem 5vw;
+    display: flex; justify-content: space-between;
+  }
+  .hero-ticker span {
+    font-family: var(--sans); font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+  }
+  .hero-ghost {
+    position: absolute; bottom: -0.15em; right: -0.05em;
+    font-family: var(--display); font-style: italic;
+    font-size: clamp(12rem, 28vw, 24rem);
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255,255,255,0.1);
+    line-height: 1; pointer-events: none; user-select: none;
+  }
+  .hero-name-block { position: relative; z-index: 2; }
+  .hero-firstname {
+    font-family: var(--sans); font-size: clamp(3.5rem, 12vw, 10rem);
+    font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--white); line-height: 0.9;
+  }
+  .hero-lastname {
+    font-family: var(--display); font-style: italic;
+    font-size: clamp(4rem, 13vw, 11rem);
+    color: var(--white); line-height: 0.9;
+    margin-top: -0.05em;
+  }
+  .hero-bottom {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-top: 3.5rem; flex-wrap: wrap; gap: 2rem;
+    position: relative; z-index: 2;
+  }
+  .hero-tagline {
+    font-family: var(--sans); font-size: clamp(0.85rem, 1.6vw, 1.05rem);
+    font-weight: 300; letter-spacing: 0.04em;
+    color: rgba(255,255,255,0.85); max-width: 380px; line-height: 1.65;
+  }
+  .hero-tagline strong { color: var(--white); font-weight: 700; }
+  .cta-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-white {
+    display: inline-block; padding: 0.85rem 2rem;
+    background: var(--white); color: var(--orange);
+    font-family: var(--sans); font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none;
+    border: 2px solid var(--white); transition: all 0.15s;
+  }
+  .btn-white:hover { background: var(--ink); color: var(--white); border-color: var(--ink); }
+  .btn-ghost {
+    display: inline-block; padding: 0.85rem 2rem;
+    background: transparent; color: var(--white);
+    font-family: var(--sans); font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none;
+    border: 2px solid rgba(255,255,255,0.45); transition: border-color 0.15s;
+  }
+  .btn-ghost:hover { border-color: var(--white); }
+
+  /* ── ABOUT — COBALT ── */
+  #about {
+    background: var(--cobalt);
+    padding: 7rem 5vw;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; align-items: start;
+  }
+  .eyebrow {
+    font-family: var(--sans); font-size: 0.68rem; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(255,255,255,0.55); margin-bottom: 1.2rem;
+  }
+  .eyebrow-orange { color: var(--orange-light); }
+  #about h2 {
+    font-family: var(--display); font-size: clamp(2rem, 4.5vw, 3.6rem);
+    line-height: 1.05; color: var(--white); margin-bottom: 2rem;
+  }
+  #about h2 em { font-style: italic; color: var(--orange-light); }
+  .about-body { font-size: 0.95rem; line-height: 1.9; color: rgba(255,255,255,0.7); margin-bottom: 1.1rem; font-weight: 300; }
+  .about-body strong { color: var(--white); font-weight: 600; }
+  .about-quote {
+    font-family: var(--display); font-style: italic;
+    font-size: clamp(1.1rem, 2vw, 1.45rem); line-height: 1.5;
+    color: var(--white); border-left: 3px solid var(--orange-light);
+    padding-left: 1.5rem; margin: 2.5rem 0;
+  }
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .stat-box { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); padding: 1.5rem; }
+  .stat-num {
+    font-family: var(--display); font-size: 3rem; color: var(--orange-light); line-height: 1;
+  }
+  .stat-lbl {
+    font-family: var(--sans); font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(255,255,255,0.4); margin-top: 0.4rem;
+  }
+  .avail-box { background: var(--orange); padding: 2rem; margin-top: 1.5rem; }
+  .avail-label {
+    font-family: var(--sans); font-size: 0.68rem; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: rgba(255,255,255,0.65); margin-bottom: 1.2rem;
+  }
+  .avail-box ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+  .avail-box li {
+    font-family: var(--sans); font-size: 0.9rem; font-weight: 400;
+    color: var(--white); display: flex; align-items: center; gap: 0.8rem;
+  }
+  .avail-box li::before { content: '→'; font-weight: 700; }
+
+  /* ── BEYOND — WHITE ── */
+  #beyond { padding: 7rem 5vw; background: var(--white); }
+  .section-head { margin-bottom: 3.5rem; }
+  .section-title {
+    font-family: var(--display); font-size: clamp(2rem, 4.5vw, 3.6rem);
+    line-height: 1.05; color: var(--ink); margin-top: 0.5rem;
+  }
+  .section-title em { font-style: italic; color: var(--orange); }
+  .section-title-light { color: var(--white); }
+  .section-title-light em { color: var(--orange-light); }
+  .section-body { font-size: 0.92rem; color: var(--muted); max-width: 540px; margin-top: 0.8rem; line-height: 1.8; font-weight: 300; }
+  .beyond-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border: 1.5px solid var(--ink);
+  }
+  .beyond-card {
+    padding: 2.5rem 2rem; border-right: 1.5px solid var(--ink);
+    transition: background 0.2s;
+  }
+  .beyond-card:last-child { border-right: none; }
+  .beyond-card:hover { background: var(--orange-pale); }
+  .beyond-num {
+    font-family: var(--display); font-style: italic;
+    font-size: 3.5rem; color: var(--cobalt-light); line-height: 1; margin-bottom: 1rem;
+  }
+  .beyond-card h3 {
+    font-family: var(--sans); font-size: 0.85rem; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); margin-bottom: 0.8rem;
+  }
+  .beyond-card p { font-size: 0.85rem; color: #555; line-height: 1.75; font-weight: 300; }
+  .beyond-tag {
+    display: inline-block; margin-top: 1.2rem;
+    font-family: var(--sans); font-size: 0.65rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--cobalt); background: var(--cobalt-light); padding: 0.3rem 0.8rem;
+  }
+
+  /* ── PORTFOLIO — INK ── */
+  #portfolio { background: var(--ink-soft); padding: 7rem 5vw; }
+  .eyebrow-light {
+    font-family: var(--sans); font-size: 0.68rem; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--orange-light);
+  }
+  .portfolio-grid {
+    display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.5px;
+    margin-top: 3.5rem; background: rgba(255,255,255,0.05);
+  }
+  .work-card {
+    background: #111; padding: 0;
+    transition: background 0.2s; overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .work-card:hover { background: #181818; }
+  .work-card.large { grid-column: span 7; }
+  .work-card.medium { grid-column: span 5; }
+  .work-card.third { grid-column: span 4; }
+  .work-img {
+    width: 100%; aspect-ratio: 16/9; overflow: hidden;
+    background: #1a1a1a; position: relative; flex-shrink: 0;
+  }
+  .work-img img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.85; transition: opacity 0.3s, transform 0.4s; }
+  .work-card:hover .work-img img { opacity: 1; transform: scale(1.03); }
+  .work-img-placeholder {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 0.8rem;
+  }
+  .placeholder-icon {
+    width: 40px; height: 40px; border: 1.5px solid rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .placeholder-icon svg { width: 18px; height: 18px; fill: none; stroke: rgba(255,255,255,0.25); stroke-width: 1.5; }
+  .placeholder-text {
+    font-family: var(--sans); font-size: 0.65rem; font-weight: 600;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: rgba(255,255,255,0.2);
+  }
+  .work-body { padding: 1.8rem; flex: 1; display: flex; flex-direction: column; }
+  .work-client {
+    font-family: var(--sans); font-size: 0.65rem; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--orange-light); margin-bottom: 0.7rem;
+  }
+  .work-card h3 {
+    font-family: var(--display); font-size: 1.2rem; line-height: 1.3;
+    color: var(--white); margin-bottom: 0.8rem;
+  }
+  .work-card p {
+    font-size: 0.82rem; color: rgba(255,255,255,0.45);
+    line-height: 1.75; margin-bottom: 1.2rem; font-weight: 300; flex: 1;
+  }
+  .work-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: auto; }
+  .tag {
+    font-family: var(--sans); font-size: 0.62rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: rgba(255,255,255,0.3); padding: 0.22rem 0.65rem;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  /* ── TESTIMONIALS — COBALT ── */
+  #testimonials { background: var(--cobalt); padding: 7rem 5vw; }
+  #testimonials .section-title { color: var(--white); }
+  #testimonials .section-title em { color: var(--orange-light); }
+  .testi-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5px;
+    margin-top: 3.5rem; background: rgba(255,255,255,0.1);
+  }
+  .testi-card {
+    background: var(--cobalt); padding: 3rem;
+    border: 1px solid rgba(255,255,255,0.08); transition: background 0.2s;
+  }
+  .testi-card:hover { background: var(--cobalt-dark); }
+  .quote-mark {
+    font-family: var(--display); font-size: 5rem; font-weight: 400;
+    color: rgba(255,255,255,0.15); line-height: 1; margin-bottom: -1.5rem; display: block;
+  }
+  .testi-text {
+    font-family: var(--display); font-style: italic; font-size: 1.05rem;
+    line-height: 1.75; color: var(--white); margin-bottom: 2rem;
+  }
+  .testi-name {
+    font-family: var(--sans); font-size: 0.8rem; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase; color: var(--white);
+  }
+  .testi-role {
+    font-family: var(--sans); font-size: 0.75rem; font-weight: 300;
+    color: rgba(255,255,255,0.5); margin-top: 0.25rem; letter-spacing: 0.04em;
+  }
+
+  /* ── CONTACT — WHITE ── */
+  #contact { padding: 7rem 5vw; background: var(--white); }
+  .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; align-items: start; margin-top: 3rem; }
+  .contact-left p { font-size: 0.95rem; color: var(--muted); line-height: 1.85; max-width: 380px; margin-bottom: 2.5rem; font-weight: 300; }
+  .contact-links { display: flex; flex-direction: column; gap: 0; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem; text-decoration: none;
+    font-family: var(--sans); font-size: 0.85rem; color: var(--ink);
+    padding: 1rem 1.2rem; border: 1.5px solid var(--ink); border-bottom: none;
+    transition: background 0.15s, color 0.15s;
+  }
+  .contact-link:last-child { border-bottom: 1.5px solid var(--ink); }
+  .contact-link:hover { background: var(--orange); color: var(--white); border-color: var(--orange); }
+  .link-lbl {
+    font-family: var(--sans); font-size: 0.65rem; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--cobalt); width: 70px; flex-shrink: 0;
+  }
+  .contact-link:hover .link-lbl { color: rgba(255,255,255,0.65); }
+  .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+  .form-field { display: flex; flex-direction: column; gap: 0.45rem; }
+  .form-field label {
+    font-family: var(--sans); font-size: 0.65rem; font-weight: 700;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--cobalt);
+  }
+  .form-field input, .form-field textarea, .form-field select {
+    background: var(--white); border: 1.5px solid var(--ink);
+    color: var(--ink); font-family: var(--sans); font-size: 0.9rem; font-weight: 300;
+    padding: 0.85rem 1rem; outline: none; transition: border-color 0.15s;
+    width: 100%; resize: vertical; -webkit-appearance: none;
+  }
+  .form-field input:focus, .form-field textarea:focus, .form-field select:focus { border-color: var(--cobalt-bright); }
+  .form-field input::placeholder, .form-field textarea::placeholder { color: #bbb; }
+  .form-field select option { background: var(--white); color: var(--ink); }
+  .form-submit {
+    padding: 1rem 2.5rem; background: var(--orange); color: var(--white);
+    font-family: var(--sans); font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    border: 2px solid var(--orange); cursor: pointer; align-self: flex-start;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .form-submit:hover { background: var(--cobalt); border-color: var(--cobalt); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); padding: 2.5rem 5vw;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-q {
+    font-family: var(--display); font-style: italic; font-size: 1rem; color: rgba(255,255,255,0.35);
+  }
+  .footer-c {
+    font-family: var(--sans); font-size: 0.7rem; font-weight: 300;
+    letter-spacing: 0.06em; color: rgba(255,255,255,0.2);
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-up { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .beyond-grid { grid-template-columns: 1fr 1fr; }
+    .beyond-card:nth-child(2) { border-right: none; }
+    .beyond-card:nth-child(3) { border-top: 1.5px solid var(--ink); border-right: 1.5px solid var(--ink); }
+    .beyond-card:nth-child(4) { border-top: 1.5px solid var(--ink); border-right: none; }
+  }
+  @media (max-width: 900px) {
+    #about { grid-template-columns: 1fr; }
+    .contact-layout { grid-template-columns: 1fr; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .work-card.large, .work-card.medium, .work-card.third { grid-column: span 12; }
+    .portfolio-grid { display: flex; flex-direction: column; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 600px) {
+    .beyond-grid { grid-template-columns: 1fr; }
+    .beyond-card { border-right: none; border-bottom: 1.5px solid var(--ink); }
+    .beyond-card:last-child { border-bottom: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <span class="nav-logo-top">Eduek</span>
+    <span class="nav-logo-bottom">Moses.</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#beyond">Beyond Copy</a></li>
+    <li><a href="#portfolio">Work</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-ticker">
+    <span>Port Harcourt, Nigeria — Available Globally</span>
+    <span>Copywriter · Content Strategist · Storyteller</span>
+  </div>
+  <div class="hero-ghost" aria-hidden="true">Stories.</div>
+  <div class="hero-name-block">
+    <div class="hero-firstname">EDUEK</div>
+    <div class="hero-lastname">Moses.</div>
+  </div>
+  <div class="hero-bottom">
+    <p class="hero-tagline">The copywriter who <strong>thinks in stories</strong> — and writes words that move people to move.</p>
+    <div class="cta-row">
+      <a href="#portfolio" class="btn-white">See My Work</a>
+      <a href="#contact" class="btn-ghost">Let's Talk</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="fade-up">
+    <p class="eyebrow eyebrow-orange">About</p>
+    <h2>Words are never<br>just <em>words.</em></h2>
+    <p class="about-body">I'm Eduek Moses — a copywriter and content strategist based in Port Harcourt, Nigeria. I come from a background in <strong>broadcast journalism and Communication Arts</strong>, which means I learned early that every word has a weight, a rhythm, and a reason.</p>
+    <p class="about-body">I've spent two years writing commercial copy across email, landing pages, social media, and video scripts — for a <strong>faith-based TV network</strong>, a <strong>UK-based African diaspora music platform</strong>, and a literary arts festival rooted in Ibibio creative tradition.</p>
+    <p class="about-body">My work sits at the intersection of storytelling and strategy — where narrative doesn't just entertain, it converts, connects, and compels.</p>
+    <blockquote class="about-quote">"I don't just write copy. I find the story your brand has been trying to tell — then I tell it right."</blockquote>
+  </div>
+  <div class="fade-up" style="transition-delay:0.15s;">
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-num">2+</div><div class="stat-lbl">Years Commercial Copywriting</div></div>
+      <div class="stat-box"><div class="stat-num">4</div><div class="stat-lbl">African Literary Publications</div></div>
+      <div class="stat-box"><div class="stat-num">3</div><div class="stat-lbl">Active Client Brands</div></div>
+      <div class="stat-box"><div class="stat-num">∞</div><div class="stat-lbl">Stories Left to Tell</div></div>
+    </div>
+    <div class="avail-box">
+      <p class="avail-label">Currently Available For</p>
+      <ul>
+        <li>Remote Freelance Projects</li>
+        <li>Full-time / Contract Roles</li>
+        <li>Brand Voice Consulting</li>
+        <li>Email & Funnel Strategy</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- BEYOND COPY -->
+<section id="beyond">
+  <div class="section-head fade-up">
+    <p class="eyebrow" style="color:var(--orange);">Beyond the Copy</p>
+    <h2 class="section-title">A writer <em>first.</em><br>A strategist always.</h2>
+    <p class="section-body">The experiences that make my copy different — because good copy is never just technique. It's the whole of who you are.</p>
+  </div>
+  <div class="beyond-grid">
+    <div class="beyond-card fade-up">
+      <div class="beyond-num">I.</div>
+      <h3>Literary Publications</h3>
+      <p>Published in African Writer Magazine, Kalahari Review, Doek Literary Magazine, and Erato Magazine — journals holding some of Africa's most serious literary voices.</p>
+      <span class="beyond-tag">African Literary Journals</span>
+    </div>
+    <div class="beyond-card fade-up" style="transition-delay:0.1s;">
+      <div class="beyond-num">II.</div>
+      <h3>Broadcast Journalism</h3>
+      <p>Trained in broadcast journalism. Currently producing content for UUTV — The Uma Ukpai Television Network. Radio scripts, countdown campaigns, network strategy.</p>
+      <span class="beyond-tag">Television & Radio</span>
+    </div>
+    <div class="beyond-card fade-up" style="transition-delay:0.2s;">
+      <div class="beyond-num">III.</div>
+      <h3>Book & Arts Advocacy</h3>
+      <p>Volunteer copywriter for the Boldoz Book and Arts Festival — an Afrocentric literary festival rooted in Ibibio creative tradition, celebrating African writers annually.</p>
+      <span class="beyond-tag">Uyo, Nigeria</span>
+    </div>
+    <div class="beyond-card fade-up" style="transition-delay:0.3s;">
+      <div class="beyond-num">IV.</div>
+      <h3>Youth Ministry</h3>
+      <p>Deeply active in faith community and youth ministry. Some of the most honest, persuasive communication I've ever done was in a room full of young people who can smell inauthenticity.</p>
+      <span class="beyond-tag">Port Harcourt</span>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <p class="eyebrow-light fade-up">Selected Work</p>
+  <h2 class="section-title section-title-light fade-up" style="margin-top:0.5rem;">Copy that carried <em>weight.</em></h2>
+  <p class="section-body fade-up" style="color:rgba(255,255,255,0.45); margin-bottom:0;">A selection of campaigns, strategies, and copy across direct response, brand narrative, social media, and broadcast formats.</p>
+  <div class="portfolio-grid">
+
+    <!-- Card 1 — Large -->
+    <div class="work-card large fade-up">
+      <div class="work-img">
+        <div class="work-img-placeholder">
+          <div class="placeholder-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9l5-5 4 4 4-4 5 5"/></svg>
+          </div>
+          <span class="placeholder-text">Add project image</span>
+        </div>
+      </div>
+      <div class="work-body">
+        <p class="work-client">UUTV · Uma Ukpai Television Network</p>
+        <h3>A Nation Grieves, A Legacy Lives — 20-Day Homegoing Campaign</h3>
+        <p>Full social media countdown campaign targeting a 1.2M-follower Facebook page. Radio jingle scripts, burial announcement copy, broadcast documents, and a Notion content calendar across 20 days.</p>
+        <div class="work-tags"><span class="tag">Social Media</span><span class="tag">Broadcast Copy</span><span class="tag">Content Calendar</span><span class="tag">Radio Scripts</span></div>
+      </div>
+    </div>
+
+    <!-- Card 2 — Medium -->
+    <div class="work-card medium fade-up" style="transition-delay:0.1s;">
+      <div class="work-img">
+        <div class="work-img-placeholder">
+          <div class="placeholder-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9l5-5 4 4 4-4 5 5"/></svg>
+          </div>
+          <span class="placeholder-text">Add project image</span>
+        </div>
+      </div>
+      <div class="work-body">
+        <p class="work-client">MySoundsGlobal · UK</p>
+        <h3>Mix & Blend Mixtape — DJ Bonamax Campaign</h3>
+        <p>Full campaign copy for an African diaspora music platform's mixtape launch. Lagos-grounded creative direction, Instagram captions, artist clip scripts, and email funnel strategy.</p>
+        <div class="work-tags"><span class="tag">Campaign Copy</span><span class="tag">Email Funnel</span><span class="tag">Social Media</span></div>
+      </div>
+    </div>
+
+    <!-- Card 3 — Third -->
+    <div class="work-card third fade-up">
+      <div class="work-img">
+        <div class="work-img-placeholder">
+          <div class="placeholder-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9l5-5 4 4 4-4 5 5"/></svg>
+          </div>
+          <span class="placeholder-text">Add project image</span>
+        </div>
+      </div>
+      <div class="work-body">
+        <p class="work-client">MySoundsGlobal</p>
+        <h3>90-Day Social Media Strategy & Culture Reference</h3>
+        <p>Full strategy, 90-day roadmap, and a culture reference framework for writers to maintain authentic diaspora voice.</p>
+        <div class="work-tags"><span class="tag">Content Strategy</span><span class="tag">Brand Voice</span></div>
+      </div>
+    </div>
+
+    <!-- Card 4 — Third -->
+    <div class="work-card third fade-up" style="transition-delay:0.1s;">
+      <div class="work-img">
+        <div class="work-img-placeholder">
+          <div class="placeholder-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9l5-5 4 4 4-4 5 5"/></svg>
+          </div>
+          <span class="placeholder-text">Add project image</span>
+        </div>
+      </div>
+      <div class="work-body">
+        <p class="work-client">UUTV · Rate Card & Brand Strategy</p>
+        <h3>Advertising Package Architecture</h3>
+        <p>Three-tier rate card ("30 for 30," "The Hour of Power," "The Legacy") and a comprehensive social media strategy for the network.</p>
+        <div class="work-tags"><span class="tag">Brand Strategy</span><span class="tag">Ad Copy</span></div>
+      </div>
+    </div>
+
+    <!-- Card 5 — Third -->
+    <div class="work-card third fade-up" style="transition-delay:0.2s;">
+      <div class="work-img">
+        <div class="work-img-placeholder">
+          <div class="placeholder-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9l5-5 4 4 4-4 5 5"/></svg>
+          </div>
+          <span class="placeholder-text">Add project image</span>
+        </div>
+      </div>
+      <div class="work-body">
+        <p class="work-client">Boldoz Book & Arts Festival</p>
+        <h3>Sponsorship Outreach & Organizational Copy</h3>
+        <p>Sponsorship letters, mission/vision/about copy, and visual identity direction for an Afrocentric literary festival.</p>
+        <div class="work-tags"><span class="tag">Institutional Copy</span><span class="tag">Sponsorship</span></div>
+      </div>
+    </div>
+
+    <!-- Card 6 — Medium -->
+    <div class="work-card medium fade-up" style="transition-delay:0.2s;">
+      <div class="work-img">
+        <div class="work-img-placeholder">
+          <div class="placeholder-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9l5-5 4 4 4-4 5 5"/></svg>
+          </div>
+          <span class="placeholder-text">Add project image</span>
+        </div>
+      </div>
+      <div class="work-body">
+        <p class="work-client">5 Minute Project Manager · 15-Month Engagement</p>
+        <h3>Landing Pages, VSL Scripts & Email Copy</h3>
+        <p>My earliest and most sustained commercial engagement — landing pages, about pages, profile copy, and VSL scripts for a productivity SaaS brand.</p>
+        <div class="work-tags"><span class="tag">Landing Pages</span><span class="tag">VSL Scripts</span><span class="tag">Email Copy</span><span class="tag">Direct Response</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <p class="eyebrow eyebrow-orange fade-up">Testimonials</p>
+  <h2 class="section-title section-title-light fade-up" style="margin-top:0.5rem;">What they say when the <em>work speaks.</em></h2>
+  <div class="testi-grid">
+    <div class="testi-card fade-up">
+      <span class="quote-mark">"</span>
+      <p class="testi-text">Eduek doesn't just deliver copy — he delivers clarity. He took our vision for the MySoundsGlobal brand and gave it a voice that felt genuinely rooted in African music culture, without losing the edge we needed for diaspora audiences.</p>
+      <p class="testi-name">Executive Team</p>
+      <p class="testi-role">MySoundsGlobal, United Kingdom</p>
+    </div>
+    <div class="testi-card fade-up" style="transition-delay:0.1s;">
+      <span class="quote-mark">"</span>
+      <p class="testi-text">When we needed to communicate something as weighty as the Rev. Dr. Uma Ukpai homegoing celebration to over a million followers, we needed words that honoured the moment. Eduek found those words. Every time.</p>
+      <p class="testi-name">Content Team</p>
+      <p class="testi-role">UUTV — Uma Ukpai Television Network</p>
+    </div>
+    <div class="testi-card fade-up" style="transition-delay:0.1s;">
+      <span class="quote-mark">"</span>
+      <p class="testi-text">What sets Eduek apart is that he actually thinks. He doesn't just fill a brief — he interrogates it, expands it, and comes back with something better than you asked for.</p>
+      <p class="testi-name">Client</p>
+      <p class="testi-role">5 Minute Project Manager</p>
+    </div>
+    <div class="testi-card fade-up" style="transition-delay:0.2s;">
+      <span class="quote-mark">"</span>
+      <p class="testi-text">His literary background shows in the best way. There's a care for language in his copy that most copywriters don't have — and it makes every piece feel considered, not just constructed.</p>
+      <p class="testi-name">Festival Committee</p>
+      <p class="testi-role">Boldoz Book & Arts Festival</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="eyebrow" style="color:var(--orange);" class="fade-up">Contact</p>
+  <h2 class="section-title fade-up" style="margin-top:0.5rem;">Let's build something <em>worth reading.</em></h2>
+  <div class="contact-layout">
+    <div class="fade-up">
+      <p>Whether you have a full brief or just a rough idea — I want to hear it. Available for remote freelance projects, full-time roles, and anything in between.</p>
+      <div class="contact-links">
+        <a href="mailto:eduek@email.com" class="contact-link"><span class="link-lbl">Email</span><span>eduek@email.com</span></a>
+        <a href="https://linkedin.com/in/eduek-moses" class="contact-link" target="_blank"><span class="link-lbl">LinkedIn</span><span>linkedin.com/in/eduek-moses</span></a>
+        <a href="https://x.com/eduek_moses" class="contact-link" target="_blank"><span class="link-lbl">X</span><span>@eduek_moses</span></a>
+        <a href="#" class="contact-link"><span class="link-lbl">Based In</span><span>Port Harcourt — Open to Remote</span></a>
+      </div>
+    </div>
+    <div class="fade-up" style="transition-delay:0.15s;">
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-field"><label>Your Name</label><input type="text" placeholder="e.g. Sarah Okonkwo" /></div>
+        <div class="form-field"><label>Email Address</label><input type="email" placeholder="your@email.com" /></div>
+        <div class="form-field">
+          <label>I Need Help With</label>
+          <select>
+            <option value="">Select a service...</option>
+            <option>Landing Page Copy</option>
+            <option>Email Sequence / Funnel</option>
+            <option>Social Media Strategy & Copy</option>
+            <option>Brand Voice & Messaging</option>
+            <option>Video Script / VSL</option>
+            <option>Content Strategy</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-field"><label>Tell Me More</label><textarea rows="5" placeholder="Brief overview of your project, timeline, or any context that helps..."></textarea></div>
+        <button type="submit" class="form-submit">Send Message →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-q">"Words, handled well, become worlds."</p>
+  <p class="footer-c">© 2025 Eduek Moses. All rights reserved.</p>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    btn.textContent = 'Message Sent ✓';
+    btn.style.background = '#0047CC';
+    btn.style.borderColor = '#0047CC';
+    setTimeout(() => { btn.textContent = 'Send Message →'; btn.style.background = ''; btn.style.borderColor = ''; e.target.reset(); }, 3000);
+  }
+
+  const secs = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('.nav-links a:not(.nav-cta)');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    secs.forEach(s => { if (window.scrollY >= s.offsetTop - 120) cur = s.id; });
+    links.forEach(l => { l.style.color = l.getAttribute('href') === '#' + cur ? 'var(--orange)' : ''; });
+  });
+</script>
+</body>
+</html>
